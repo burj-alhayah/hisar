@@ -52,6 +52,7 @@ html,body{
 #hpText{font-size:13px;color:#cdc4b2;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 
 #ammoWrap{
+  direction:ltr;
   position:absolute;right:calc(14px + env(safe-area-inset-right));
   bottom:calc(126px + env(safe-area-inset-bottom));
   text-align:center;line-height:1;
