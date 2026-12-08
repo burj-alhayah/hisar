@@ -1,5 +1,5 @@
 /* حصار — offline cache */
-const CACHE = 'hisar-v7';
+const CACHE = 'hisar-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,9 @@ const ASSETS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((c) =>
+      Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -51,7 +53,9 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      });
+      }).catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((r) => r || Response.error())
+      );
     })
   );
 });
