@@ -77,9 +77,9 @@
   };
 
   const ENEMY = {
-    walker:  { hp: 62,  speed: 1.60, tex: 'walker',  scale: 0.95, dmg: 9,  range: 0.95, cd: 0.85, score: 100 },
-    shooter: { hp: 46,  speed: 1.25, tex: 'shooter', scale: 0.92, dmg: 13, range: 8.0,  cd: 1.45, score: 160 },
-    heavy:   { hp: 165, speed: 1.05, tex: 'heavy',   scale: 1.18, dmg: 19, range: 1.15, cd: 1.10, score: 300 }
+    walker:  { hp: 62,  speed: 1.34, tex: 'walker',  scale: 0.95, dmg: 7,  range: 0.95, cd: 1.05, score: 100 },
+    shooter: { hp: 46,  speed: 1.12, tex: 'shooter', scale: 0.92, dmg: 11, range: 8.0,  cd: 1.55, score: 160 },
+    heavy:   { hp: 165, speed: 0.96, tex: 'heavy',   scale: 1.18, dmg: 16, range: 1.15, cd: 1.25, score: 300 }
   };
 
   /* ================= TEXTURES ================= */
@@ -920,12 +920,12 @@
   }
 
   function drawWeapon(w, h) {
-    const s = Math.min(w, h) / 420;
+    const s = (h * 0.88) / 626;
     const bob = Math.sin(walkPhase) * 6 * s * moveAmt;
     const rec = game.recoil * 26 * s;
     const sway = Math.cos(bobT * 1.15) * 3 * s * (1 - moveAmt * 0.45);
     const cx = w * 0.665 + sway;
-    const cy = h + bob + rec * 0.6;
+    const cy = h + 30 * s + bob + rec * 0.6;
     fxCtx.save();
     fxCtx.translate(cx, cy);
     fxCtx.rotate(-0.05 + rec * 0.0018);
@@ -1154,6 +1154,11 @@
     start() { beginPlay.allowPortrait = true; beginPlay(); },
     hurt(n) { hurtPlayer(n || 20); },
     addEnemy(type) { spawnEnemy(type || 'walker'); },
+    spawnAt(type, x, y) {
+      const cfg = ENEMY[type || 'walker'];
+      enemies.push({ type: type || 'walker', x, y, hp: cfg.hp, maxHp: cfg.hp, speed: cfg.speed, cd: 0.6, flash: 0, dying: 0, scale: cfg.scale, vOff: 0, strafeDir: 1, strafeT: 1 });
+      return enemies.length;
+    },
     setWave(n) { game.wave = n - 1; game.toSpawn = []; game.waveDone = true; game.waveClearTimer = 0.05; }
   };
 })();
