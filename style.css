@@ -173,3 +173,22 @@ html,body{
 @media (orientation:portrait){
   #hpBar{width:44vw}
 }
+
+/* ---- short landscape (phones held sideways) ---- */
+@media (orientation:landscape) and (max-height:560px){
+  .screen{align-items:safe center}
+  .card{width:min(780px,97vw);padding:10px 18px;border-radius:16px;max-height:98vh;overflow:auto}
+  .title{font-size:34px}
+  .sub{margin:0 0 8px;font-size:12px}
+  .howto{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .howto li{font-size:12px;padding:5px 9px;gap:7px}
+  .k{width:20px;height:20px;border-width:1.5px}
+  .goal{display:none}
+  .btn{padding:11px 16px;font-size:16px}
+  .tiny{display:none}
+  .card.small{padding:12px 18px}
+  .title2{margin-bottom:8px;font-size:22px}
+  .scoreLine{margin:3px 0;font-size:14px}
+  .scoreLine b{font-size:17px}
+  .phoneIcon{width:34px;height:56px;margin-bottom:8px}
+}
