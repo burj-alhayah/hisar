@@ -170,9 +170,9 @@
     });
   }
   const spriteTex = {
-    walker: soldier({ helmet: '#2b3138', face: '#8a6a4a', eye: '#ff3b30', vest: '#3b3f33', strap: '#23261f', arm: '#2f3329', gun: '#14161a', legs: '#1d2228', boot: '#101317' }),
-    shooter: soldier({ helmet: '#432a2a', face: '#9a7551', eye: '#ffd21f', vest: '#5a3b2b', strap: '#2a1a13', arm: '#3d2a20', gun: '#0e1013', legs: '#221a18', boot: '#0d0c0d' }),
-    heavy: soldier({ helmet: '#2a2f36', face: '#7d6045', eye: '#ff5a1f', vest: '#4a4f42', strap: '#2b2e26', arm: '#3a3f35', gun: '#111318', legs: '#252a2f', boot: '#0f1216' }),
+    walker: soldier({ helmet: '#39424c', face: '#9a7850', eye: '#ff3b30', vest: '#4d5544', strap: '#2b2f26', arm: '#414838', gun: '#171a1f', legs: '#282e35', boot: '#14171b' }),
+    shooter: soldier({ helmet: '#5a3630', face: '#a8825a', eye: '#ffd21f', vest: '#74492f', strap: '#3a2418', arm: '#513423', gun: '#121417', legs: '#2e2320', boot: '#111011' }),
+    heavy: soldier({ helmet: '#3b444e', face: '#8d6c4c', eye: '#ff5a1f', vest: '#5d6452', strap: '#343a2e', arm: '#4a5142', gun: '#16191d', legs: '#2f353b', boot: '#13161a' }),
     med: makeSprite(24, 24, (g) => {
       rect(g, 2, 4, 20, 18, '#e8e8ea');
       rect(g, 2, 4, 20, 3, '#b9b9c0');
@@ -915,57 +915,83 @@
   }
 
   function drawWeapon(w, h) {
-    const s = Math.min(w, h) / 300;
+    const s = Math.min(w, h) / 330;
     const bob = Math.sin(walkPhase) * 5 * s * moveAmt;
-    const rec = game.recoil * 16 * s;
-    const sway = Math.cos(bobT * 1.2) * 2 * s * (1 - moveAmt * 0.5);
+    const rec = game.recoil * 18 * s;
+    const sway = Math.cos(bobT * 1.15) * 2.5 * s * (1 - moveAmt * 0.45);
+    const cx = w * 0.70 + sway;
+    const cy = h + bob + rec * 0.55;
     fxCtx.save();
-    fxCtx.translate(w * 0.63 + sway, h + bob + rec * 0.5);
-    fxCtx.rotate(-0.10 + rec * 0.0016);
+    fxCtx.translate(cx, cy);
+    fxCtx.rotate(-0.055 + rec * 0.0022);
     fxCtx.scale(s, s);
-    // stock
-    fxCtx.fillStyle = '#20242a';
-    fxCtx.beginPath();
-    fxCtx.moveTo(-14, -10); fxCtx.lineTo(26, -10); fxCtx.lineTo(34, 40); fxCtx.lineTo(-20, 40); fxCtx.closePath(); fxCtx.fill();
-    // receiver
-    fxCtx.fillStyle = '#2c3138';
-    fxCtx.fillRect(-18, -96, 40, 90);
+    const poly = (pts, fill) => {
+      fxCtx.beginPath();
+      fxCtx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) fxCtx.lineTo(pts[i][0], pts[i][1]);
+      fxCtx.closePath();
+      fxCtx.fillStyle = fill;
+      fxCtx.fill();
+    };
+    // ---- stock + grip ----
+    poly([[-26, -70], [34, -70], [50, 46], [-46, 46]], '#1c2026');
+    poly([[-26, -70], [34, -70], [40, -40], [-32, -40]], '#252a31');
+    // ---- magazine ----
+    poly([[6, -78], [40, -78], [54, -12], [18, -6]], '#20252b');
+    poly([[10, -74], [36, -74], [46, -20], [22, -16]], '#2b3138');
+    // ---- receiver ----
+    fxCtx.fillStyle = '#2a2f36';
+    fxCtx.fillRect(-40, -186, 80, 112);
+    fxCtx.fillStyle = '#333941';
+    fxCtx.fillRect(-40, -186, 80, 12);
     fxCtx.fillStyle = '#1a1e23';
-    fxCtx.fillRect(-18, -96, 40, 8);
-    // magazine
-    fxCtx.fillStyle = '#262b31';
-    fxCtx.beginPath();
-    fxCtx.moveTo(-6, -30); fxCtx.lineTo(20, -30); fxCtx.lineTo(26, 16); fxCtx.lineTo(0, 16); fxCtx.closePath(); fxCtx.fill();
-    // barrel
-    fxCtx.fillStyle = '#3a4047';
-    fxCtx.fillRect(-9, -220, 18, 128);
-    fxCtx.fillStyle = '#4b525a';
-    fxCtx.fillRect(-9, -220, 6, 128);
+    fxCtx.fillRect(-40, -86, 80, 10);
+    // ejection port
+    fxCtx.fillStyle = '#14181c';
+    fxCtx.fillRect(10, -160, 22, 30);
+    // ---- handguard ----
+    fxCtx.fillStyle = '#31373e';
+    fxCtx.fillRect(-26, -300, 52, 120);
+    fxCtx.fillStyle = '#3b4249';
+    fxCtx.fillRect(-26, -300, 12, 120);
+    fxCtx.fillStyle = '#22272c';
+    for (let i = 0; i < 5; i++) fxCtx.fillRect(-24, -292 + i * 22, 48, 6);
+    // ---- barrel ----
+    fxCtx.fillStyle = '#3d444b';
+    fxCtx.fillRect(-9, -392, 18, 96);
+    fxCtx.fillStyle = '#4d555d';
+    fxCtx.fillRect(-9, -392, 6, 96);
+    // muzzle brake
+    fxCtx.fillStyle = '#2b3137';
+    fxCtx.fillRect(-13, -412, 26, 26);
+    fxCtx.fillStyle = '#151a1e';
+    fxCtx.fillRect(-13, -412, 26, 6);
     // front sight
-    fxCtx.fillStyle = '#15181c';
-    fxCtx.fillRect(-3, -228, 6, 14);
-    // hand guard
-    fxCtx.fillStyle = '#31363d';
-    fxCtx.fillRect(-12, -190, 24, 46);
-    // hand
-    fxCtx.fillStyle = '#b08657';
-    fxCtx.beginPath();
-    fxCtx.ellipse(2, -150, 17, 21, 0.15, 0, 7); fxCtx.fill();
-    fxCtx.fillStyle = '#8f6a42';
-    fxCtx.fillRect(-10, -158, 8, 16);
-    // trigger hand
-    fxCtx.fillStyle = '#b08657';
-    fxCtx.beginPath();
-    fxCtx.ellipse(8, -44, 20, 24, -0.1, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#171c20';
+    fxCtx.fillRect(-3, -424, 6, 16);
+    // ---- hands ----
+    fxCtx.fillStyle = '#a97f50';
+    fxCtx.beginPath(); fxCtx.ellipse(-14, -262, 26, 30, 0.25, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#8d6741';
+    fxCtx.beginPath(); fxCtx.ellipse(-6, -236, 22, 16, 0.15, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#a97f50';
+    fxCtx.beginPath(); fxCtx.ellipse(26, -74, 30, 34, -0.15, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#8d6741';
+    fxCtx.beginPath(); fxCtx.ellipse(18, -50, 26, 18, -0.1, 0, 7); fxCtx.fill();
+    // sleeve
+    fxCtx.fillStyle = '#3a4230';
+    poly([[40, -40], [96, -6], [86, 50], [34, 30]], '#39412f');
+    // ---- muzzle flash ----
     if (game.muzzle > 0) {
-      const f = game.muzzle / 0.06;
-      fxCtx.globalAlpha = clamp(f, 0, 1);
-      const grd = fxCtx.createRadialGradient(0, -232, 2, 0, -232, 46);
-      grd.addColorStop(0, '#fffceb');
-      grd.addColorStop(0.35, '#ffcf5a');
-      grd.addColorStop(1, 'rgba(255,120,20,0)');
+      const f = clamp(game.muzzle / 0.06, 0, 1);
+      fxCtx.globalAlpha = f;
+      const grd = fxCtx.createRadialGradient(0, -424, 2, 0, -424, 80);
+      grd.addColorStop(0, '#fffdf0');
+      grd.addColorStop(0.3, '#ffd15a');
+      grd.addColorStop(0.65, 'rgba(255,140,30,.55)');
+      grd.addColorStop(1, 'rgba(255,90,10,0)');
       fxCtx.fillStyle = grd;
-      fxCtx.beginPath(); fxCtx.arc(0, -232, 46, 0, 7); fxCtx.fill();
+      fxCtx.beginPath(); fxCtx.arc(0, -424, 80, 0, 7); fxCtx.fill();
       fxCtx.globalAlpha = 1;
     }
     fxCtx.restore();
