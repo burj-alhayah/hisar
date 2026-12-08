@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="حصار — لعبة تصويب تشتغل من غير نت على الموبايل">
+<title>حصار — لعبة تصويب أوفلاين</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div id="hud" aria-hidden="true">
+    <div id="chips">
+      <div class="chip" id="chipWave">الموجة <b id="waveNum">1</b></div>
+      <div class="chip" id="chipScore">النقط <b id="scoreNum">0</b></div>
+    </div>
+    <button id="pauseBtn" class="iconBtn" aria-label="وقف">II</button>
+    <div id="hpWrap"><div id="hpBar"><i id="hpFill"></i></div><span id="hpText">100</span></div>
+    <div id="ammoWrap"><b id="ammoMag">30</b><span id="ammoRes">/ 120</span></div>
+    <div id="banner"></div>
+    <div id="popup"></div>
+    <div id="stickBase"><i id="stickKnob"></i></div>
+  </div>
+
+  <div id="dmgVignette"></div>
+
+  <div id="controls">
+    <button id="fireBtn" aria-label="ضرب">ضرب</button>
+    <button id="reloadBtn" aria-label="تلقيم">تلقيم</button>
+  </div>
+
+  <section id="startScreen" class="screen">
+    <div class="card">
+      <h1 class="title">حصار</h1>
+      <p class="sub">لعبة تصويب تشتغل من غير نت</p>
+      <ul class="howto">
+        <li><span class="k stick"></span> الشمال: بتتحرك</li>
+        <li><span class="k look"></span> اليمين: بتبص وبتصوّب</li>
+        <li><span class="k fire"></span> الزرار الأحمر: بتضرب (امسك بإيدك)</li>
+        <li><span class="k rel"></span> تلقيم: بتغيّر المخزن</li>
+      </ul>
+      <p class="goal">الموجات بتيجي ورا بعضها وبتصعب. اقتلهم قبل ما يقتلوك، وكل موجة تخلص بتاخد طلقات وصحة.</p>
+      <button id="startBtn" class="btn">ابدأ اللعب</button>
+      <p class="tiny" id="installHint">لو عايزها على الشاشة الرئيسية: من قائمة كروم ← «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+  </section>
+
+  <section id="pauseScreen" class="screen hidden">
+    <div class="card small">
+      <h2 class="title2">واقف</h2>
+      <button id="resumeBtn" class="btn">كمّل</button>
+      <button id="restartBtn2" class="btn ghost">من الأول</button>
+    </div>
+  </section>
+
+  <section id="deadScreen" class="screen hidden">
+    <div class="card small">
+      <h2 class="title2">خلصت</h2>
+      <p class="scoreLine">نقطك: <b id="finalScore">0</b></p>
+      <p class="scoreLine dim">وصلت للموجة <b id="finalWave">1</b></p>
+      <p class="scoreLine dim">أحسن نقطة: <b id="bestScore">0</b></p>
+      <button id="restartBtn" class="btn">العب تاني</button>
+    </div>
+  </section>
+
+  <section id="rotateScreen" class="screen hidden">
+    <div class="card small">
+      <div class="phoneIcon"></div>
+      <h2 class="title2">لف الموبايل بالعرض</h2>
+      <p class="sub">عشان تشوف الميدان كله وتلعب مرتاح</p>
+      <button id="playAnywayBtn" class="btn ghost">العب كده على أي حال</button>
+    </div>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
