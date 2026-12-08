@@ -920,11 +920,11 @@
   }
 
   function drawWeapon(w, h) {
-    const s = (h * 0.88) / 626;
+    const s = (h * 0.60) / 626;
     const bob = Math.sin(walkPhase) * 6 * s * moveAmt;
     const rec = game.recoil * 26 * s;
     const sway = Math.cos(bobT * 1.15) * 3 * s * (1 - moveAmt * 0.45);
-    const cx = w * 0.665 + sway;
+    const cx = w * 0.78 + sway;
     const cy = h + 30 * s + bob + rec * 0.6;
     fxCtx.save();
     fxCtx.translate(cx, cy);
@@ -938,7 +938,11 @@
       fxCtx.fillStyle = fill;
       fxCtx.fill();
     };
+    fxCtx.lineJoin = 'round';
     poly([[-74, 60], [-46, -190], [-18, -400], [20, -400], [52, -190], [86, 60]], '#23282e');
+    fxCtx.strokeStyle = '#0b0e11';
+    fxCtx.lineWidth = 6;
+    fxCtx.stroke();
     poly([[-74, 60], [-46, -190], [-18, -400], [-6, -400], [-30, -190], [-52, 60]], '#31373f');
     poly([[-22, -400], [18, -400], [26, -330], [-26, -330]], '#171b20');
     fxCtx.fillStyle = '#1a1f24';
@@ -956,6 +960,9 @@
     fxCtx.fillStyle = '#12161a';
     fxCtx.fillRect(-17, -496, 34, 7);
     poly([[-26, -30], [16, -30], [30, 92], [-16, 100]], '#1d2228');
+    fxCtx.strokeStyle = '#0b0e11';
+    fxCtx.lineWidth = 5;
+    fxCtx.stroke();
     poly([[-20, -24], [10, -24], [20, 84], [-10, 90]], '#272d34');
     fxCtx.fillStyle = '#a87e4f';
     fxCtx.beginPath(); fxCtx.ellipse(-34, -196, 30, 26, -0.35, 0, 7); fxCtx.fill();
