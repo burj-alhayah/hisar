@@ -920,15 +920,15 @@
   }
 
   function drawWeapon(w, h) {
-    const s = Math.min(w, h) / 560;
-    const bob = Math.sin(walkPhase) * 5 * s * moveAmt;
-    const rec = game.recoil * 18 * s;
-    const sway = Math.cos(bobT * 1.15) * 2.5 * s * (1 - moveAmt * 0.45);
-    const cx = w * 0.72 + sway;
-    const cy = h + bob + rec * 0.55;
+    const s = Math.min(w, h) / 420;
+    const bob = Math.sin(walkPhase) * 6 * s * moveAmt;
+    const rec = game.recoil * 26 * s;
+    const sway = Math.cos(bobT * 1.15) * 3 * s * (1 - moveAmt * 0.45);
+    const cx = w * 0.665 + sway;
+    const cy = h + bob + rec * 0.6;
     fxCtx.save();
     fxCtx.translate(cx, cy);
-    fxCtx.rotate(-0.055 + rec * 0.0022);
+    fxCtx.rotate(-0.05 + rec * 0.0018);
     fxCtx.scale(s, s);
     const poly = (pts, fill) => {
       fxCtx.beginPath();
@@ -938,65 +938,45 @@
       fxCtx.fillStyle = fill;
       fxCtx.fill();
     };
-    // ---- stock + grip ----
-    poly([[-26, -70], [34, -70], [50, 46], [-46, 46]], '#1c2026');
-    poly([[-26, -70], [34, -70], [40, -40], [-32, -40]], '#252a31');
-    // ---- magazine ----
-    poly([[6, -78], [40, -78], [54, -12], [18, -6]], '#20252b');
-    poly([[10, -74], [36, -74], [46, -20], [22, -16]], '#2b3138');
-    // ---- receiver ----
-    fxCtx.fillStyle = '#2a2f36';
-    fxCtx.fillRect(-40, -186, 80, 112);
-    fxCtx.fillStyle = '#333941';
-    fxCtx.fillRect(-40, -186, 80, 12);
-    fxCtx.fillStyle = '#1a1e23';
-    fxCtx.fillRect(-40, -86, 80, 10);
-    // ejection port
-    fxCtx.fillStyle = '#14181c';
-    fxCtx.fillRect(10, -160, 22, 30);
-    // ---- handguard ----
-    fxCtx.fillStyle = '#31373e';
-    fxCtx.fillRect(-26, -300, 52, 120);
+    poly([[-74, 60], [-46, -190], [-18, -400], [20, -400], [52, -190], [86, 60]], '#23282e');
+    poly([[-74, 60], [-46, -190], [-18, -400], [-6, -400], [-30, -190], [-52, 60]], '#31373f');
+    poly([[-22, -400], [18, -400], [26, -330], [-26, -330]], '#171b20');
+    fxCtx.fillStyle = '#1a1f24';
+    for (let i = 0; i < 6; i++) {
+      const y = -110 - i * 46;
+      const k = 1 - (i / 6) * 0.42;
+      fxCtx.fillRect(-40 * k, y, 78 * k, 9);
+    }
     fxCtx.fillStyle = '#3b4249';
-    fxCtx.fillRect(-26, -300, 12, 120);
-    fxCtx.fillStyle = '#22272c';
-    for (let i = 0; i < 5; i++) fxCtx.fillRect(-24, -292 + i * 22, 48, 6);
-    // ---- barrel ----
-    fxCtx.fillStyle = '#3d444b';
-    fxCtx.fillRect(-9, -392, 18, 96);
+    fxCtx.fillRect(-13, -470, 26, 80);
     fxCtx.fillStyle = '#4d555d';
-    fxCtx.fillRect(-9, -392, 6, 96);
-    // muzzle brake
-    fxCtx.fillStyle = '#2b3137';
-    fxCtx.fillRect(-13, -412, 26, 26);
-    fxCtx.fillStyle = '#151a1e';
-    fxCtx.fillRect(-13, -412, 26, 6);
-    // front sight
-    fxCtx.fillStyle = '#171c20';
-    fxCtx.fillRect(-3, -424, 6, 16);
-    // ---- hands ----
-    fxCtx.fillStyle = '#a97f50';
-    fxCtx.beginPath(); fxCtx.ellipse(-14, -262, 26, 30, 0.25, 0, 7); fxCtx.fill();
-    fxCtx.fillStyle = '#8d6741';
-    fxCtx.beginPath(); fxCtx.ellipse(-6, -236, 22, 16, 0.15, 0, 7); fxCtx.fill();
-    fxCtx.fillStyle = '#a97f50';
-    fxCtx.beginPath(); fxCtx.ellipse(26, -74, 30, 34, -0.15, 0, 7); fxCtx.fill();
-    fxCtx.fillStyle = '#8d6741';
-    fxCtx.beginPath(); fxCtx.ellipse(18, -50, 26, 18, -0.1, 0, 7); fxCtx.fill();
-    // sleeve
-    fxCtx.fillStyle = '#3a4230';
-    poly([[40, -40], [96, -6], [86, 50], [34, 30]], '#39412f');
-    // ---- muzzle flash ----
+    fxCtx.fillRect(-13, -470, 8, 80);
+    fxCtx.fillStyle = '#252b31';
+    fxCtx.fillRect(-17, -496, 34, 30);
+    fxCtx.fillStyle = '#12161a';
+    fxCtx.fillRect(-17, -496, 34, 7);
+    poly([[-26, -30], [16, -30], [30, 92], [-16, 100]], '#1d2228');
+    poly([[-20, -24], [10, -24], [20, 84], [-10, 90]], '#272d34');
+    fxCtx.fillStyle = '#a87e4f';
+    fxCtx.beginPath(); fxCtx.ellipse(-34, -196, 30, 26, -0.35, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#8c6640';
+    fxCtx.beginPath(); fxCtx.ellipse(-20, -176, 24, 15, -0.25, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#a87e4f';
+    fxCtx.beginPath(); fxCtx.ellipse(34, -26, 34, 30, 0.2, 0, 7); fxCtx.fill();
+    fxCtx.fillStyle = '#8c6640';
+    fxCtx.beginPath(); fxCtx.ellipse(26, 4, 28, 18, 0.15, 0, 7); fxCtx.fill();
+    poly([[52, -10], [130, 46], [120, 130], [46, 96]], '#3a4230');
+    poly([[-62, -196], [-130, -140], [-124, -60], [-58, -120]], '#3a4230');
     if (game.muzzle > 0) {
       const f = clamp(game.muzzle / 0.06, 0, 1);
       fxCtx.globalAlpha = f;
-      const grd = fxCtx.createRadialGradient(0, -424, 2, 0, -424, 80);
+      const grd = fxCtx.createRadialGradient(0, -505, 2, 0, -505, 96);
       grd.addColorStop(0, '#fffdf0');
-      grd.addColorStop(0.3, '#ffd15a');
-      grd.addColorStop(0.65, 'rgba(255,140,30,.55)');
+      grd.addColorStop(0.28, '#ffd15a');
+      grd.addColorStop(0.62, 'rgba(255,140,30,.5)');
       grd.addColorStop(1, 'rgba(255,90,10,0)');
       fxCtx.fillStyle = grd;
-      fxCtx.beginPath(); fxCtx.arc(0, -424, 80, 0, 7); fxCtx.fill();
+      fxCtx.beginPath(); fxCtx.arc(0, -505, 96, 0, 7); fxCtx.fill();
       fxCtx.globalAlpha = 1;
     }
     fxCtx.restore();
