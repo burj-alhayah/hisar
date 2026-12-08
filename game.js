@@ -100,20 +100,25 @@
     return t;
   }
   const concreteFn = (x, y) => {
-    let v = 86 + hash(x, y) * 30 + hash(x >> 2, y >> 2) * 12;
-    if (y % 32 < 2) v *= 0.52;
-    if ((x + (((y / 32) | 0) * 24)) % 48 < 2) v *= 0.62;
-    if (hash(x * 3 + 7, y * 5 + 11) > 0.94) v *= 0.78;
-    if (y > 52 && y < 56) v *= 0.7;
-    return [v * 1.0, v * 0.99, v * 0.94];
+    let v = 80 + hash(x, y) * 26 + hash(x >> 2, y >> 2) * 14;
+    const bx = x % 32, by = y % 16;
+    if (by < 2) v *= 0.45;
+    if ((x + ((y / 16) | 0) * 16) % 32 < 2) v *= 0.55;
+    if (hash(x * 3 + 7, y * 5 + 11) > 0.93) v *= 0.72;
+    if (hash(x * 11 + 3, y * 13 + 5) > 0.97) v *= 1.18;
+    return [v * 1.0, v * 0.98, v * 0.92];
   };
   const crateFn = (x, y) => {
-    let v = 74 + hash(x >> 1, y >> 1) * 22;
-    const plank = (y % 16 < 2) ? 0.5 : 1;
-    if (x % 21 < 2) v *= 0.55;
-    if (y < 4 || y > 59) v *= 0.7;
-    const g = hash(x, y) * 10;
-    return [(v + 18) * plank, (v * 0.62 + g) * plank, (v * 0.42) * plank];
+    const edge = x < 3 || x > 60 || y < 3 || y > 60;
+    const band = (x >= 25 && x <= 30) || (x >= 55 && x <= 60);
+    const plank = y % 16;
+    let v = 76 + hash(x >> 1, y) * 20 + hash(x, y >> 2) * 10;
+    if (plank < 2) v *= 0.42;
+    if (hash(x >> 4, y * 3) > 0.85) v *= 0.86;
+    let r = (v + 26) | 0, g = (v * 0.58) | 0, b = (v * 0.36) | 0;
+    if (edge) { r = 44; g = 34; b = 24; }
+    if (band) { const m = 96 + hash(x, y) * 24; r = m; g = m * 0.96; b = m * 0.9; }
+    return [r, g, b];
   };
 
   const wallTex = [makeWallTex(concreteFn), makeWallTex(crateFn)];
@@ -915,11 +920,11 @@
   }
 
   function drawWeapon(w, h) {
-    const s = Math.min(w, h) / 330;
+    const s = Math.min(w, h) / 560;
     const bob = Math.sin(walkPhase) * 5 * s * moveAmt;
     const rec = game.recoil * 18 * s;
     const sway = Math.cos(bobT * 1.15) * 2.5 * s * (1 - moveAmt * 0.45);
-    const cx = w * 0.70 + sway;
+    const cx = w * 0.72 + sway;
     const cy = h + bob + rec * 0.55;
     fxCtx.save();
     fxCtx.translate(cx, cy);
