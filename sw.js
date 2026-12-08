@@ -1,5 +1,5 @@
 /* حصار — offline cache */
-const CACHE = 'hisar-v2';
+const CACHE = 'hisar-v3';
 const ASSETS = [
   './',
   './index.html',
